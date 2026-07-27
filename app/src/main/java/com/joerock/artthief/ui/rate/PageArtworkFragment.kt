@@ -1,6 +1,5 @@
 package com.joerock.artthief.ui.rate
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Drawable
@@ -12,6 +11,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.findNavController
@@ -25,7 +25,6 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.joerock.artthief.utils.getShowIdDisplayValue
 import com.squareup.picasso.Picasso
 
-@SuppressLint("UseCompatLoadingForDrawables")
 class PageArtworkFragment(
     private val artwork: ArtThiefArtwork = defaultArtThiefArtwork
 ) : Fragment() {
@@ -40,10 +39,10 @@ class PageArtworkFragment(
     private val viewModel: ArtworksViewModel by activityViewModels()
 
     private val starFilledDrawable: Drawable by lazy {
-        resources.getDrawable(R.drawable.ic_rate_sharp_24dp)
+        ContextCompat.getDrawable(requireContext(), R.drawable.ic_rate_sharp_24dp)!!
     }
     private val starUnfilledDrawable: Drawable by lazy {
-        resources.getDrawable(R.drawable.ic_rate_sharp_unfilled_24dp)
+        ContextCompat.getDrawable(requireContext(), R.drawable.ic_rate_sharp_unfilled_24dp)!!
     }
 
     private lateinit var star1: ImageView
@@ -169,12 +168,12 @@ class PageArtworkFragment(
         val artistTextView = binding.tvArtworkArtist
 
         artistTextView.text = artwork.artist
-        artistTextView.setTextColor(resources.getColor(R.color.black, null))
+        artistTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.black))
 
         // Artist has a valid URL, make text green and add link icon
         if (!artwork.artistUrl.isNullOrEmpty()) {
             artistTextView.text = artwork.artist + " 🔗"
-            artistTextView.setTextColor(resources.getColor(R.color.art_thief_primary, null))
+            artistTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.art_thief_primary))
             artistTextView.setOnClickListener {
                  openUrl(artwork.artistUrl)
             }

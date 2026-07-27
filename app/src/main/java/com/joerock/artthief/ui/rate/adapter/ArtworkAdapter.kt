@@ -2,6 +2,7 @@ package com.joerock.artthief.ui.rate.adapter
 
 import android.content.Context
 import android.view.LayoutInflater
+import androidx.core.content.ContextCompat
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.joerock.artthief.R
@@ -61,13 +62,13 @@ class ArtworkAdapter(
              */
             if (artworks[i].taken) {
                 this.tvArtShowId.text = context.getString(R.string.art_card_taken)
-                this.tvArtShowId.setTextColor(context.resources.getColor(R.color.red))
+                this.tvArtShowId.setTextColor(ContextCompat.getColor(context, R.color.red))
             } else if (artworks[i].deleted) {
                 this.tvArtShowId.text = context.getString(R.string.art_card_deleted)
-                this.tvArtShowId.setTextColor(context.resources.getColor(R.color.red))
+                this.tvArtShowId.setTextColor(ContextCompat.getColor(context, R.color.red))
             } else {
                 this.tvArtShowId.text = getShowIdDisplayValue(artworks[i].showID)
-                this.tvArtShowId.setTextColor(context.resources.getColor(R.color.artwork_card_right_text))
+                this.tvArtShowId.setTextColor(ContextCompat.getColor(context, R.color.artwork_card_right_text))
             }
         }
     }

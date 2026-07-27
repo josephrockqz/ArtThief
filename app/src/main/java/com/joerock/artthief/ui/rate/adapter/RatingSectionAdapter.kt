@@ -9,6 +9,7 @@ import android.graphics.Rect
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -157,7 +158,7 @@ class RatingSectionAdapter(
                     .getDimension(R.dimen.text_margin)
                     .roundToInt()
 
-                val deleteIcon = resources.getDrawable(R.drawable.ic_deleted_24dp)
+                val deleteIcon = ContextCompat.getDrawable(context, R.drawable.ic_deleted_24dp)!!
                 deleteIcon.bounds = Rect(
                     width - textMargin - deleteIcon.intrinsicWidth,
                     viewHolder.itemView.top + textMargin + 8,
@@ -165,7 +166,7 @@ class RatingSectionAdapter(
                     viewHolder.itemView.top + deleteIcon.intrinsicHeight + textMargin + 8
                 )
 
-                val archiveIcon = resources.getDrawable(R.drawable.ic_archive_24dp)
+                val archiveIcon = ContextCompat.getDrawable(context, R.drawable.ic_archive_24dp)!!
                 archiveIcon.bounds = Rect(
                     textMargin,
                     viewHolder.itemView.top + textMargin + 8,
