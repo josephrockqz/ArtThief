@@ -8,6 +8,7 @@ import android.graphics.drawable.AnimatedVectorDrawable
 import android.os.Bundle
 import android.view.*
 import android.widget.*
+import androidx.core.content.ContextCompat
 import androidx.core.view.get
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
@@ -235,7 +236,7 @@ class RateFragment : Fragment() {
     }
 
     private fun configureArtworkLoadingListener() {
-        val animatedVectorDrawable: AnimatedVectorDrawable = resources.getDrawable(R.drawable.ic_loading_animated) as AnimatedVectorDrawable
+        val animatedVectorDrawable: AnimatedVectorDrawable = ContextCompat.getDrawable(requireContext(), R.drawable.ic_loading_animated) as AnimatedVectorDrawable
         binding.rateFragmentAppBar.menu.findItem(R.id.mi_loading).icon = animatedVectorDrawable
 
         viewModel.isDataLoading.observe(viewLifecycleOwner) { isDataLoading ->
@@ -270,7 +271,7 @@ class RateFragment : Fragment() {
         when (getDisplayTypeState()) {
             "list" -> {
                 toolbar.title = resources.getString(R.string.title_rate)
-                toolbar.menu[0].icon = resources.getDrawable(R.drawable.ic_list_teal_24dp)
+                toolbar.menu[0].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_list_teal_24dp)
                 toolbar.menu[0].subMenu?.get(0)?.isChecked = true
                 toolbar.menu[1].isVisible = true
                 toolbar.menu[2].isVisible = false
@@ -279,7 +280,7 @@ class RateFragment : Fragment() {
             }
             "grid" -> {
                 toolbar.title = resources.getString(R.string.title_grid_sort)
-                toolbar.menu[0].icon = resources.getDrawable(R.drawable.ic_grid_teal_24dp)
+                toolbar.menu[0].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_grid_teal_24dp)
                 toolbar.menu[0].subMenu?.get(1)?.isChecked = true
                 toolbar.menu[1].isVisible = false
                 toolbar.menu[2].isVisible = true
@@ -289,9 +290,9 @@ class RateFragment : Fragment() {
         }
 
         when (getRvListOrderState()) {
-            "rating" -> toolbar.menu[1].icon = resources.getDrawable(R.drawable.ic_rate_outline_teal_24dp)
-            "show_id" -> toolbar.menu[1].icon = resources.getDrawable(R.drawable.ic_123_teal_24dp)
-            "artist" -> toolbar.menu[1].icon = resources.getDrawable(R.drawable.ic_artist_teal_24dp)
+            "rating" -> toolbar.menu[1].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_rate_outline_teal_24dp)
+            "show_id" -> toolbar.menu[1].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_123_teal_24dp)
+            "artist" -> toolbar.menu[1].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_artist_teal_24dp)
         }
     }
 
@@ -402,7 +403,7 @@ class RateFragment : Fragment() {
             recyclerView.visibility = View.VISIBLE
             gridView.visibility = View.INVISIBLE
             toggleGridZoomSlider(false)
-            toolbar.menu[0].icon = resources.getDrawable(R.drawable.ic_list_teal_24dp)
+            toolbar.menu[0].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_list_teal_24dp)
             toolbar.menu[0].subMenu?.get(0)?.isChecked = true
             toolbar.menu[0].subMenu?.get(1)?.isChecked = false
             updateListFilterChecks()
@@ -425,7 +426,7 @@ class RateFragment : Fragment() {
             }
             recyclerView.visibility = View.INVISIBLE
             gridView.visibility = View.VISIBLE
-            toolbar.menu[0].icon = resources.getDrawable(R.drawable.ic_grid_teal_24dp)
+            toolbar.menu[0].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_grid_teal_24dp)
             toolbar.menu[0].subMenu?.get(0)?.isChecked = false
             toolbar.menu[0].subMenu?.get(1)?.isChecked = true
             updateGridFilterChecks()
@@ -442,13 +443,13 @@ class RateFragment : Fragment() {
 
     private fun displayGridAfterFilter(filter: Int): Boolean {
         when (filter) {
-            0 -> toolbar.menu[2].icon = resources.getDrawable(R.drawable.ic_filter_teal_24dp)
-            1 -> toolbar.menu[2].icon = resources.getDrawable(R.drawable.ic_five_teal_24dp)
-            2 -> toolbar.menu[2].icon = resources.getDrawable(R.drawable.ic_four_teal_24dp)
-            3 -> toolbar.menu[2].icon = resources.getDrawable(R.drawable.ic_three_teal_24dp)
-            4 -> toolbar.menu[2].icon = resources.getDrawable(R.drawable.ic_two_teal_24dp)
-            5 -> toolbar.menu[2].icon = resources.getDrawable(R.drawable.ic_one_teal_24dp)
-            6 -> toolbar.menu[2].icon = resources.getDrawable(R.drawable.ic_outline_circle_teal_24dp)
+            0 -> toolbar.menu[2].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_filter_teal_24dp)
+            1 -> toolbar.menu[2].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_five_teal_24dp)
+            2 -> toolbar.menu[2].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_four_teal_24dp)
+            3 -> toolbar.menu[2].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_three_teal_24dp)
+            4 -> toolbar.menu[2].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_two_teal_24dp)
+            5 -> toolbar.menu[2].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_one_teal_24dp)
+            6 -> toolbar.menu[2].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_outline_circle_teal_24dp)
         }
         with (sharedPreferences.edit()) {
             putInt("gv_filter", filter)
@@ -465,7 +466,7 @@ class RateFragment : Fragment() {
                 putString("rv_list_order", "rating")
                 apply()
             }
-            toolbar.menu[1].icon = resources.getDrawable(R.drawable.ic_rate_outline_teal_24dp)
+            toolbar.menu[1].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_rate_outline_teal_24dp)
             toolbar.menu[1].subMenu?.get(0)?.isChecked = true
             toolbar.menu[1].subMenu?.get(1)?.isChecked = false
             toolbar.menu[1].subMenu?.get(2)?.isChecked = false
@@ -480,7 +481,7 @@ class RateFragment : Fragment() {
                 putString("rv_list_order", "show_id")
                 apply()
             }
-            toolbar.menu[1].icon = resources.getDrawable(R.drawable.ic_123_teal_24dp)
+            toolbar.menu[1].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_123_teal_24dp)
             toolbar.menu[1].subMenu?.get(0)?.isChecked = false
             toolbar.menu[1].subMenu?.get(1)?.isChecked = true
             toolbar.menu[1].subMenu?.get(2)?.isChecked = false
@@ -495,7 +496,7 @@ class RateFragment : Fragment() {
                 putString("rv_list_order", "artist")
                 apply()
             }
-            toolbar.menu[1].icon = resources.getDrawable(R.drawable.ic_artist_teal_24dp)
+            toolbar.menu[1].icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_artist_teal_24dp)
             toolbar.menu[1].subMenu?.get(0)?.isChecked = false
             toolbar.menu[1].subMenu?.get(1)?.isChecked = false
             toolbar.menu[1].subMenu?.get(2)?.isChecked = true
@@ -807,7 +808,7 @@ class RateFragment : Fragment() {
                     .getDimension(R.dimen.text_margin)
                     .roundToInt()
 
-                val deleteIcon = resources.getDrawable(R.drawable.ic_deleted_24dp)
+                val deleteIcon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_deleted_24dp)!!
                 deleteIcon.bounds = Rect(
                     width - textMargin - deleteIcon.intrinsicWidth,
                     viewHolder.itemView.top + textMargin + 8,
@@ -815,7 +816,7 @@ class RateFragment : Fragment() {
                     viewHolder.itemView.top + deleteIcon.intrinsicHeight + textMargin + 8
                 )
 
-                val archiveIcon = resources.getDrawable(R.drawable.ic_archive_24dp)
+                val archiveIcon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_archive_24dp)!!
                 archiveIcon.bounds = Rect(
                     textMargin,
                     viewHolder.itemView.top + textMargin + 8,
